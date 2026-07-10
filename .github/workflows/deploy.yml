@@ -1,0 +1,47 @@
+name: Update Israel TV Playlist
+
+on:
+  schedule:
+    - cron: "0 4 * * *"   # רץ כל יום ב-04:00 UTC (07:00 בישראל בקיץ)
+  workflow_dispatch:        # מאפשר גם להריץ ידנית בלחיצת כפתור
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run translation
+        run: python translate.py
+
+      - name: Prepare output folder
+        run: |
+          mkdir -p public
+          cp israel_tv.m3u public/israel_tv.m3u
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
