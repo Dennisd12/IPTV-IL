@@ -14,7 +14,7 @@ translate.py                          ← הסקריפט שמתרגם
 
 **רשימת ערוצים (Playlist):**
 ```
-https://<שם-המשתמש-שלך>.github.io/<שם-הריפו>/israel_tv.m3u
+https://dennisd12.github.io/my-tv-sync/israel_tv.m3u
 ```
 
 **לוח שידורים (EPG):**
